@@ -1,0 +1,91 @@
+<style>
+    /* Design de la barre de défilement personnalisée pour la sidebar */
+    .sidebar-nav::-webkit-scrollbar {
+        width: 5px; /* Très fine */
+    }
+
+    .sidebar-nav::-webkit-scrollbar-track {
+        background: transparent; /* Fond invisible */
+    }
+
+    .sidebar-nav::-webkit-scrollbar-thumb {
+        background: rgba(99, 102, 241, 0.2); /* Indigo très discret */
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .sidebar-nav::-webkit-scrollbar-thumb:hover {
+        background: rgba(99, 102, 241, 0.5); /* Plus visible au survol */
+    }
+
+    /* Compatibilité Firefox */
+    .sidebar-nav {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(99, 102, 241, 0.3) transparent;
+    }
+</style>
+
+<aside class="sidebar" style="display: flex; flex-direction: column; height: 100vh; background: rgba(15, 23, 42, 0.9); border-right: 1px solid rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px);">
+    <!-- 1. PROFIL ET DECONNEXION -->
+    <div class="sidebar-user-card" style="position: relative; padding: 25px 20px;">
+        <!-- Bouton Déconnexion -->
+        <a href="{% url 'logout' %}" 
+           style="position: absolute; top: 15px; right: 15px; color: #ef4444; background: rgba(239, 68, 68, 0.1); width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.3s; border: 1px solid rgba(239, 68, 68, 0.2);" 
+           title="Déconnexion">
+            <i class="fas fa-power-off"></i>
+        </a>
+
+        <div class="profile-avatar" style="text-align: center; margin-bottom: 10px;">
+            <img src="https://ui-avatars.com/api/?name={{ user.username }}&background=6366f1&color=fff&size=128" 
+                 alt="User Avatar" 
+                 style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--primary); padding: 3px;">
+            <div class="online-indicator" style="position: relative; width: 12px; height: 12px; background: #10b981; border-radius: 50%; top: -15px; left: 30px; border: 2px solid #0f172a; margin: 0 auto;"></div>
+        </div>
+        <div class="profile-info" style="text-align: center;">
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: white; margin: 0;">{{ user.first_name|default:user.username }}</h3>
+            <p style="font-size: 0.7rem; color: #94a3b8; font-family: 'JetBrains Mono'; margin-top: 5px;">ID_PATIENT: #{{ user.id|add:"1024" }}</p>
+        </div>
+    </div>
+
+    <!-- 2. NAVIGATION (Avec le nouveau design de scroll) -->
+    <nav class="sidebar-nav" style="flex: 1; overflow-y: auto; padding: 20px 15px;">
+        <p class="nav-label" style="font-family: 'JetBrains Mono'; font-size: 0.65rem; color: var(--primary); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; opacity: 0.7;">Identity & Security</p>
+        <ul style="list-style: none; margin-bottom: 25px;">
+            <li class="{% if request.resolver_match.url_name == 'profile_view' %}active{% endif %}">
+                <a href="{% url 'profile_view' %}" style="display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: #cbd5e1; text-decoration: none; border-radius: 12px; transition: 0.3s;">
+                    <i class="fas fa-user-shield"></i> Manage Account
+                </a>
+            </li>
+        </ul>
+
+        <p class="nav-label" style="font-family: 'JetBrains Mono'; font-size: 0.65rem; color: var(--primary); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; opacity: 0.7;">Core Systems</p>
+        <ul style="list-style: none;">
+            <li class="{% if request.resolver_match.url_name == 'user_dashboard' %}active{% endif %}" style="margin-bottom: 5px;">
+                <a href="{% url 'user_dashboard' %}" style="display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: #cbd5e1; text-decoration: none; border-radius: 12px; transition: 0.3s;">
+                    <i class="fas fa-house-chimney-medical"></i> Neural Monitor
+                </a>
+            </li>
+            <li class="{% if request.resolver_match.url_name == 'analytics_dashboard' %}active{% endif %}" style="margin-bottom: 5px;">
+                <a href="{% url 'analytics_dashboard' %}" style="display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: #cbd5e1; text-decoration: none; border-radius: 12px; transition: 0.3s;">
+                    <i class="fas fa-chart-line"></i> Population BI
+                </a>
+            </li>
+            <li class="{% if request.resolver_match.url_name == 'cabinet_3d' %}active{% endif %}" style="margin-bottom: 5px;">
+                <a href="{% url 'cabinet_3d' %}" style="display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: #cbd5e1; text-decoration: none; border-radius: 12px; transition: 0.3s;">
+                    <i class="fas fa-vr-cardboard"></i> Immersive Cabinet
+                </a>
+            </li>
+            <li class="{% if request.resolver_match.url_name == 'therapy_hub' %}active{% endif %}" style="margin-bottom: 5px;">
+                <a href="{% url 'therapy_hub' %}" style="display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: #cbd5e1; text-decoration: none; border-radius: 12px; transition: 0.3s;">
+                    <i class="fas fa-spa"></i> Neural Therapy 
+                    <span style="font-size: 0.6rem; background: #10b981; color: white; padding: 2px 6px; border-radius: 4px; margin-left: 5px;">LIVE</span>
+                </a>
+            </li>
+        </ul>
+
+        <p class="nav-label" style="font-family: 'JetBrains Mono'; font-size: 0.65rem; color: var(--primary); letter-spacing: 2px; text-transform: uppercase; margin: 25px 0 15px; opacity: 0.7;">System</p>
+        <ul style="list-style: none;">
+            <li><a href="#" style="display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: #cbd5e1; text-decoration: none;"><i class="fas fa-shield-halved"></i> AES-256 Security</a></li>
+        </ul>
+    </nav>
+</aside>

@@ -1,0 +1,305 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare AI | Pro Clinical Core</title>
+    
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           1. DESIGN TOKENS & RESET
+           ========================================== */
+        :root {
+            --bg-dark: #020617;
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.5);
+            --accent-blue: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-dark); color: var(--text-main); font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+        .container { max-width: 1250px; margin: 0 auto; padding: 0 40px; }
+        .section { padding: 120px 0; position: relative; }
+        
+        /* Animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* ==========================================
+           2. NAVIGATION & EXACT LOGO
+           ========================================== */
+        .navbar { position: fixed; width: 100%; top: 0; z-index: 1000; padding: 25px 0; transition: 0.4s; }
+        .navbar.scrolled { background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(15px); padding: 15px 0; border-bottom: 1px solid var(--border); }
+        .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+        
+        /* UPDATED LOGO STYLE TO MATCH IMAGE */
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: white; font-weight: 800; font-size: 1.7rem; letter-spacing: -0.5px; }
+        .logo-box { 
+            width: 45px; 
+            height: 45px; 
+            background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%); 
+            border-radius: 12px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+        }
+        .logo-box i { font-size: 1.4rem; color: #38bdf8; } /* Cyan chip icon */
+        .logo span { color: #6366f1; } /* Blue/Purple AI part */
+
+        .nav-links { display: flex; list-style: none; gap: 35px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: white; }
+        .nav-btn { background: var(--primary); color: white !important; padding: 10px 22px; border-radius: 50px; box-shadow: 0 5px 15px var(--primary-glow); }
+
+        /* ==========================================
+           3. HERO SECTION
+           ========================================== */
+        .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 100px; }
+        .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
+        .badge-core { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); padding: 6px 16px; border-radius: 50px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin-bottom: 30px; }
+        .hero-content h1 { font-size: 5rem; font-weight: 800; line-height: 1.05; letter-spacing: -2px; margin-bottom: 30px; }
+        .gradient-text { background: linear-gradient(to right, var(--primary), var(--accent-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-content p { font-size: 1.25rem; color: var(--text-muted); line-height: 1.7; max-width: 600px; margin-bottom: 45px; }
+        .btn-main { background: var(--primary); color: white; padding: 18px 38px; border-radius: 50px; text-decoration: none; font-weight: 800; display: inline-block; box-shadow: 0 15px 35px rgba(99, 102, 241, 0.3); transition: 0.3s; }
+        .btn-main:hover { transform: translateY(-3px); filter: brightness(1.1); }
+        .btn-outline { border: 1px solid var(--border); color: white; padding: 18px 38px; border-radius: 50px; text-decoration: none; font-weight: 800; margin-left: 20px; transition: 0.3s; }
+        
+        /* Neural Wave Visual */
+        .visual-container { display: flex; flex-direction: column; align-items: center; }
+        .feed-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--primary); margin-bottom: 30px; display: flex; align-items: center; gap: 10px; }
+        .live-dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 10px #10b981; }
+        .neural-wave { display: flex; align-items: flex-end; gap: 8px; height: 80px; }
+        .wave-bar { width: 6px; background: linear-gradient(to top, var(--primary), var(--accent-blue)); border-radius: 50px; transition: 0.3s ease; }
+
+        /* ==========================================
+           4. MISSION SECTION (ABOUT)
+           ========================================== */
+        .section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .tag { color: var(--primary); font-family: 'JetBrains Mono'; font-weight: 700; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 20px; display: block; }
+        .mission-stats { display: flex; gap: 50px; margin-top: 40px; }
+        .m-stat h4 { font-size: 2.5rem; font-weight: 800; color: white; }
+        .m-stat p { font-size: 0.9rem; color: var(--text-muted); }
+        .visual-box { background: var(--glass); border: 1px solid var(--border); border-radius: 30px; padding: 40px; text-align: center; }
+        .visual-box i { font-size: 4rem; color: var(--primary); margin-bottom: 20px; opacity: 0.8; }
+
+        /* ==========================================
+           5. SCIENCE SECTION
+           ========================================== */
+        .science-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; }
+        .science-card { background: var(--glass); border: 1px solid var(--border); padding: 40px; border-radius: 24px; transition: 0.4s; }
+        .science-card:hover { border-color: var(--primary); background: rgba(255,255,255,0.02); transform: translateY(-10px); }
+        .step-num { font-family: 'JetBrains Mono'; font-size: 2.5rem; color: var(--primary); font-weight: 800; margin-bottom: 20px; opacity: 0.3; }
+
+        /* ==========================================
+           6. CONTACT SECTION (TERMINAL)
+           ========================================== */
+        .terminal-card { background: #0a0f1c; border-radius: 20px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+        .terminal-header { background: #1e293b; padding: 15px 25px; display: flex; align-items: center; gap: 20px; }
+        .t-dots { display: flex; gap: 8px; }
+        .t-dots span { width: 10px; height: 10px; border-radius: 50%; background: #475569; }
+        .t-title { font-family: 'JetBrains Mono'; font-size: 0.75rem; color: var(--text-muted); }
+        .contact-flex { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; padding: 60px; }
+        .t-input { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border); padding: 16px; border-radius: 12px; color: white; font-family: 'JetBrains Mono'; margin-bottom: 20px; outline: none; transition: 0.3s; }
+        .t-input:focus { border-color: var(--primary); box-shadow: 0 0 15px rgba(99, 102, 241, 0.2); }
+
+        /* ==========================================
+           7. FOOTER
+           ========================================== */
+        .footer { padding: 60px 0; border-top: 1px solid var(--border); margin-top: 50px; color: #64748b; font-size: 0.9rem; }
+        .footer-flex { display: flex; justify-content: space-between; align-items: center; }
+        .footer-links a { text-decoration: none; color: inherit; margin-left: 30px; transition: 0.3s; }
+        .footer-links a:hover { color: white; }
+
+        @media (max-width: 1024px) {
+            .hero-grid, .section-grid, .contact-flex { grid-template-columns: 1fr; text-align: center; }
+            .hero-content h1 { font-size: 3.5rem; }
+            .hero-content p { margin: 0 auto 40px; }
+            .science-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-flex">
+            <a href="/" class="logo">
+                <div class="logo-box">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                MindCare <span>AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">Mission</a></li>
+                <li><a href="#science">Science</a></li>
+                <li><a href="#features">Technology</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li style="width:1px; height:20px; background:var(--border);"></li>
+                <li><a href="{% url 'login' %}">Sign In</a></li>
+                <li><a href="{% url 'signup' %}" class="nav-btn">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="badge-core"><i class="fas fa-bolt"></i> NEURAL CORE V4.2 LIVE</div>
+                <h1>Mental Health <br> meets <span class="gradient-text">Machine Learning.</span></h1>
+                <p>Empowering students and clinicians with high-precision XGBoost sentiment analysis to detect and understand depression earlier.</p>
+                <div class="hero-btns">
+                    <a href="{% url 'signup' %}" class="btn-main">START ASSESSMENT</a>
+                    <a href="#about" class="btn-outline">LEARN MORE</a>
+                </div>
+            </div>
+            <div class="visual-container">
+                <div class="feed-label">LIVE_NEURAL_FEED <span class="live-dot"></span></div>
+                <div class="neural-wave" id="visualWave">
+                    <div class="wave-bar" style="height: 40px;"></div>
+                    <div class="wave-bar" style="height: 60px;"></div>
+                    <div class="wave-bar" style="height: 30px;"></div>
+                    <div class="wave-bar" style="height: 80px;"></div>
+                    <div class="wave-bar" style="height: 50px;"></div>
+                    <div class="wave-bar" style="height: 70px;"></div>
+                    <div class="wave-bar" style="height: 40px;"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MISSION (ABOUT) -->
+    <section id="about" class="section reveal">
+        <div class="container">
+            <div class="section-grid">
+                <div class="section-text">
+                    <span class="tag">01 . THE MISSION</span>
+                    <h2 style="font-size: 3rem; margin-bottom: 25px;">Fighting the <span class="text-primary">Silent Crisis</span>.</h2>
+                    <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8;">The journey of a student is demanding. Our mission is to provide an anonymous, clinical-grade gateway for mental health monitoring before stress turns into crisis.</p>
+                    <div class="mission-stats">
+                        <div class="m-stat"><h4>94.2%</h4><p>Recall Accuracy</p></div>
+                        <div class="m-stat"><h4>100%</h4><p>Data Privacy</p></div>
+                    </div>
+                </div>
+                <div class="section-visual">
+                    <div class="visual-box">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <h3 style="font-size: 1.5rem;">Empathetic Tech</h3>
+                        <p style="color: var(--text-muted); margin-top: 10px;">Designed to support students across Tunisia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCIENCE -->
+    <section id="science" class="section reveal">
+        <div class="container">
+            <span class="tag" style="text-align: center;">02 . THE SCIENCE</span>
+            <h2 style="font-size: 3rem; text-align: center; margin-bottom: 60px;">Algorithmic <span class="text-primary">Precision.</span></h2>
+            <div class="science-grid">
+                <div class="science-card">
+                    <div class="step-num">01</div>
+                    <h3>Sequencing</h3>
+                    <p style="color: var(--text-muted);">Processing 16 multi-modal clinical vectors from lifestyle to academic pressure.</p>
+                </div>
+                <div class="science-card">
+                    <div class="step-num">02</div>
+                    <h3>Inference</h3>
+                    <p style="color: var(--text-muted);">Our XGBoost model detects non-linear depressive markers with medical-grade precision.</p>
+                </div>
+                <div class="science-card">
+                    <div class="step-num">03</div>
+                    <h3>Sentinel</h3>
+                    <p style="color: var(--text-muted);">Google Gemini NLP layers provide empathetic dialogue and clinical guidance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT (TERMINAL) -->
+    <section id="contact" class="section reveal">
+        <div class="container">
+            <div class="terminal-card">
+                <div class="terminal-header">
+                    <div class="t-dots"><span></span><span></span><span></span></div>
+                    <div class="t-title">mindcare_contact_portal.exe</div>
+                </div>
+                <div class="contact-flex">
+                    <div class="contact-info">
+                        <span class="tag">03 . CONTACT</span>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Connect with <br><span class="text-primary">The Core.</span></h2>
+                        <p style="color: var(--text-muted); margin-bottom: 40px;">Inquiries for institutional partnerships or technical system support.</p>
+                        <div style="display:flex; flex-direction:column; gap:20px; color:var(--text-muted);">
+                            <p><i class="fas fa-envelope" style="color:var(--primary);"></i> hello@mindcare.ai</p>
+                            <p><i class="fas fa-satellite-dish" style="color:var(--primary);"></i> Tunisia Node: Tunis_Central</p>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form method="POST">
+                            {% csrf_token %}
+                            <input type="text" placeholder="OPERATOR_NAME" class="t-input">
+                            <input type="email" placeholder="EMAIL_NODE" class="t-input">
+                            <textarea placeholder="MESSAGE_PAYLOAD" rows="4" class="t-input"></textarea>
+                            <button type="submit" class="btn-main" style="width:100%; border:none; cursor:pointer;">SEND SIGNAL</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-flex">
+            <p>&copy; 2024 MindCare AI Pro Engineering. All systems operational.</p>
+            <div class="footer-links">
+                <a href="#">Security</a>
+                <a href="#">Ethics</a>
+                <a href="#">Github</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) navbar.classList.add('scrolled');
+                else navbar.classList.remove('scrolled');
+            });
+
+            // 2. Reveal on Scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // 3. Neural Wave Animation
+            const bars = document.querySelectorAll('.wave-bar');
+            setInterval(() => {
+                bars.forEach(bar => {
+                    const h = Math.floor(Math.random() * 70) + 20;
+                    bar.style.height = h + 'px';
+                });
+            }, 400);
+        });
+    </script>
+</body>
+</html>

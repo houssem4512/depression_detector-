@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | MindCare AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="auth-page">
+
+    <div class="auth-wrapper">
+        <!-- Background Glows for atmosphere -->
+        <div class="glow-1"></div>
+        <div class="glow-2"></div>
+
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="/" class="logo">
+                    <div class="logo-icon"><i class="fas fa-microchip"></i></div>
+                    <span>MindCare <span class="accent-text">AI</span></span>
+                </a>
+                <h2>Welcome Back</h2>
+                <p>Enter your credentials to access your dashboard</p>
+            </div>
+
+            <form method="POST" class="auth-form">
+                {% csrf_token %}
+                
+                {% if messages %}
+                    <div class="messages-container">
+                        {% for message in messages %}
+                            <p class="auth-message {{ message.tags }}">
+                                <i class="fas fa-circle-exclamation"></i> {{ message }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="input-group">
+                    <label>Username</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" name="username" placeholder="Enter your username" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" name="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <div class="auth-options">
+                    <label class="remember-me">
+                        <input type="checkbox"> <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-pass">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-auth">Login to Dashboard</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="/signup/">Create an account</a></p>
+            </div>
+        </div>
+        
+        <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Homepage</a>
+    </div>
+
+</body>
+</html>

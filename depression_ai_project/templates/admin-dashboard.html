@@ -1,0 +1,173 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Root Command | MindCare AI Core</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        /* ADMIN HUD SPECIAL STYLES */
+        .main-dashboard { background: #020617; }
+        .crisis-glow { animation: pulseRed 2s infinite; border: 2px solid #ef4444 !important; background: rgba(239, 68, 68, 0.05) !important; }
+        @keyframes pulseRed { 0%, 100% { box-shadow: 0 0 15px rgba(239, 68, 68, 0.2); } 50% { box-shadow: 0 0 40px rgba(239, 68, 68, 0.5); } }
+        
+        .admin-table { width: 100%; border-collapse: collapse; }
+        .admin-table th { text-align: left; padding: 15px; color: #ef4444; font-family: 'JetBrains Mono'; font-size: 0.65rem; border-bottom: 1px solid rgba(255,255,255,0.05); text-transform: uppercase; }
+        .admin-table td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.02); font-size: 0.85rem; vertical-align: middle; }
+        
+        .status-pill { padding: 4px 12px; border-radius: 50px; font-size: 0.65rem; font-weight: 800; }
+        .status-admin { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .status-user { background: rgba(99, 102, 241, 0.1); color: #6366f1; }
+        
+        .tel-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-family: 'JetBrains Mono'; font-size: 0.75rem; }
+        .progress-track { height: 4px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+        .progress-fill { height: 100%; transition: 1s ease; }
+
+        .btn-action-small { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 10px; border-radius: 10px; cursor: pointer; transition: 0.3s; display: inline-flex; align-items: center; justify-content: center; width: 35px; height: 35px; }
+        .btn-action-small:hover { background: #ef4444; border-color: #ef4444; transform: translateY(-2px); }
+    </style>
+</head>
+<body class="dashboard-body">
+
+    {% include 'sidebar-admin.html' %}
+
+    <main class="main-dashboard">
+        <!-- Telemetry Header -->
+        <header class="dashboard-header" style="border-bottom: 1px solid rgba(239, 68, 68, 0.1);">
+            <div class="bi-title">
+                <h1>Root <span style="color: #ef4444;">Command Center</span></h1>
+                <p style="font-family: 'JetBrains Mono'; font-size: 0.7rem; color: #64748b;">SYSTEM_KERNEL_v4.2 // SECURITY_LEVEL: ALPHA</p>
+            </div>
+            <div class="header-actions">
+                <span class="label-tech" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 8px 15px; border-radius: 50px;">
+                    <span class="pulse-dot" style="background:#ef4444;"></span> SATELLITE_UPLINK: LIVE
+                </span>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            
+            <!-- ADMIN KPI ROW -->
+            <div class="grid-3">
+                <div class="glass-card">
+                    <span class="label-tech">TOTAL_IDENTITIES</span>
+                    <h2>{{ total_users }}</h2>
+                    <p style="font-size: 0.7rem; color: #94a3b8;">Registered Student Nodes</p>
+                </div>
+                <div class="glass-card">
+                    <span class="label-tech">ACTIVE_NEURAL_SCANS</span>
+                    <h2>{{ total_scans }}</h2>
+                    <p style="font-size: 0.7rem; color: #94a3b8;">XGBoost Logic Inferences</p>
+                </div>
+                <div class="glass-card {% if active_critical > 0 %}crisis-glow{% endif %}">
+                    <span class="label-tech" style="color: #ef4444;">CRITICAL_ALERTS</span>
+                    <h2 style="color: #ef4444;">{{ active_critical }}</h2>
+                    <p style="font-size: 0.7rem; color: #ef4444;">Risk Probability > 85%</p>
+                </div>
+            </div>
+
+            <!-- ROW 1: CRISIS FEED & USER DIRECTORY -->
+            <div style="display: grid; grid-template-columns: 1fr 1.8fr; gap: 30px; margin-top: 30px;">
+                
+                <!-- 1. LIVE CRISIS FEED -->
+                <div class="column-gap">
+                    <h3 class="label-tech" style="margin-bottom:15px; color: #ef4444;"><i class="fas fa-radiation"></i> CRISIS_STREAM</h3>
+                    <div class="glass-card" style="height: 550px; overflow-y: auto; padding: 0; border-color: rgba(239, 68, 68, 0.2);">
+                        {% for record in critical_records %}
+                        <div style="padding: 20px; border-bottom: 1px solid rgba(239, 68, 68, 0.1); background: rgba(239, 68, 68, 0.02);">
+                            <div style="display:flex; justify-content: space-between;">
+                                <strong style="color: #ef4444; font-family: 'JetBrains Mono';">{{ record.risk_score }}% CORRELATION</strong>
+                                <small style="color: #64748b;">{{ record.timestamp|timesince }}</small>
+                            </div>
+                            <p style="margin: 10px 0; font-size: 0.9rem; color: white;">Identity: <strong>{{ record.city }}</strong></p>
+                            <div style="display: flex; gap: 10px;">
+                                <button class="btn-primary-glow" style="padding: 6px 12px; font-size: 0.65rem; background: #ef4444; border:none; width: auto;">OUTREACH</button>
+                                <button class="btn-primary-glow" style="padding: 6px 12px; font-size: 0.65rem; background: rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); width: auto;">VIEW LOGS</button>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div style="text-align:center; padding-top:150px; color:#64748b; font-family: 'JetBrains Mono'; font-size: 0.8rem;">[ SCANNING FOR CRISIS... ]</div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- 2. USER MANAGEMENT TABLE -->
+                <div class="column-gap" id="user-table">
+                    <h3 class="label-tech" style="margin-bottom:15px;"><i class="fas fa-users-gear"></i> IDENTITY_DIRECTORY</h3>
+                    <div class="glass-card" style="padding: 0; min-height: 550px;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient Identity</th>
+                                    <th>Access Level</th>
+                                    <th>Last Sync</th>
+                                    <th>Action Protocol</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for u in all_users %}
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <img src="https://ui-avatars.com/api/?name={{ u.username }}&background=6366f1&color=fff" style="width: 35px; border-radius: 8px;" alt="">
+                                            <div>
+                                                <strong style="color: #fff;">{{ u.username }}</strong><br>
+                                                <small style="color:#64748b;">{{ u.email }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {% if u.is_superuser %}
+                                        <span class="status-pill status-admin">ROOT_ADMIN</span>
+                                        {% else %}
+                                        <span class="status-pill status-user">STUDENT</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ u.last_login|date:"d M H:i"|default:"Never" }}</td>
+                                    <td>
+                                        <div style="display: flex; gap: 8px;">
+                                            <a href="{% url 'admin_change_role' u.id %}" class="btn-action-small" title="Switch Role"><i class="fas fa-user-shield" style="color:#fbbf24; font-size: 0.8rem;"></i></a>
+                                            {% if u != user %}
+                                            <a href="{% url 'admin_delete_user' u.id %}" class="btn-action-small" title="Purge Data" onclick="return confirm('WARNING: Permanent data purge. Proceed?')"><i class="fas fa-trash" style="color:#ef4444; font-size: 0.8rem;"></i></a>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 2: ENGINE TELEMETRY & BROADCAST -->
+            <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; margin-top: 30px;">
+                <!-- ENGINE HEALTH -->
+                <div class="glass-card">
+                    <h3 class="label-tech" style="margin-bottom: 20px;"><i class="fas fa-microchip"></i> ENGINE_TELEMETRY</h3>
+                    
+                    <div class="tel-row"><span>Gemini AI Latency</span><span style="color: #10b981;">{{ api_latency }}</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 92%; background: #10b981;"></div></div>
+
+                    <div class="tel-row"><span>Neural Model Load</span><span style="color: #fbbf24;">{{ scans_24h }} SCANS/24H</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 45%; background: #fbbf24;"></div></div>
+
+                    <div class="tel-row"><span>Database Storage</span><span style="color: #6366f1;">STABLE</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 12%; background: #6366f1;"></div></div>
+                </div>
+
+                <!-- BROADCAST -->
+                <div class="glass-card" style="border-color: rgba(99, 102, 241, 0.2);">
+                    <h3 class="label-tech" style="margin-bottom: 10px;"><i class="fas fa-bullhorn"></i> GLOBAL_BROADCAST</h3>
+                    <p style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 15px;">Deploy system-wide notification to all student nodes.</p>
+                    <textarea class="modern-input" style="width: 100%; height: 100px; margin-bottom: 15px; border-radius: 12px;" placeholder="Attention Students: Clinical office hours have been extended..."></textarea>
+                    <button class="btn-primary-glow" style="width: 100%;">EXECUTE BROADCAST</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>

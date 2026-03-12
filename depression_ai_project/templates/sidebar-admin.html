@@ -1,0 +1,51 @@
+<aside class="sidebar admin-sidebar">
+    <div class="sidebar-header">
+        <div class="logo">
+            <i class="fas fa-shield-halved" style="color: #ef4444;"></i>
+            <span>MindCare <span style="color: #ef4444;">ROOT</span></span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <p class="nav-label">Surveillance Console</p>
+        <ul>
+            <li class="{% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+                <a href="{% url 'admin_dashboard' %}"><i class="fas fa-tower-observation"></i> Command Center</a>
+            </li>
+            <li class="{% if request.resolver_match.url_name == 'analytics_dashboard' %}active{% endif %}">
+                <a href="{% url 'analytics_dashboard' %}"><i class="fas fa-microchip"></i> System BI Analytics</a>
+            </li>
+        </ul>
+
+        <p class="nav-label">Identity Control</p>
+        <ul>
+            <li><a href="#user-table"><i class="fas fa-users-viewfinder"></i> Global Directory</a></li>
+            <li><a href="/admin/" target="_blank"><i class="fas fa-database"></i> Database Kernal</a></li>
+        </ul>
+
+        <p class="nav-label">Broadcast Protocol</p>
+        <ul>
+            <li><a href="#"><i class="fas fa-bullhorn"></i> Emergency Alert</a></li>
+        </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="user-pill admin-pill">
+            <img src="https://ui-avatars.com/api/?name=Admin&background=ef4444&color=fff" alt="Admin">
+            <div class="user-info">
+                <span class="user-name">{{ user.username }}</span>
+                <span class="user-role">System Administrator</span>
+            </div>
+            <a href="{% url 'logout' %}" class="logout-icon-btn admin-logout">
+                <i class="fas fa-power-off"></i>
+            </a>
+        </div>
+    </div>
+</aside>
+
+<style>
+    .admin-sidebar { border-right: 1px solid rgba(239, 68, 68, 0.1); }
+    .admin-pill { border: 1px solid rgba(239, 68, 68, 0.2) !important; background: rgba(239, 68, 68, 0.05) !important; }
+    .admin-logout { background: #ef4444 !important; }
+    .nav-label { color: #ef4444 !important; opacity: 0.6; }
+</style>

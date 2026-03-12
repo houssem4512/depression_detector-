@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | MindCare AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="auth-page">
+
+    <div class="auth-wrapper">
+        <!-- Consistent background atmosphere -->
+        <div class="glow-1"></div>
+        <div class="glow-2"></div>
+
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="/" class="logo">
+                    <div class="logo-icon"><i class="fas fa-microchip"></i></div>
+                    <span>MindCare <span class="accent-text">AI</span></span>
+                </a>
+                <h2>Create Account</h2>
+                <p>Start your journey toward mental clarity</p>
+            </div>
+
+            <form method="POST" class="auth-form">
+                {% csrf_token %}
+                
+                {% if messages %}
+                    <div class="messages-container">
+                        {% for message in messages %}
+                            <p class="auth-message {{ message.tags }}">
+                                <i class="fas fa-info-circle"></i> {{ message }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="input-group">
+                    <label>Username</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" name="username" placeholder="Choose a username" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" name="email" placeholder="name@company.com" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" name="password" placeholder="Create a strong password" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-shield-check"></i>
+                        <input type="password" name="password2" placeholder="Repeat your password" required>
+                    </div>
+                </div>
+
+                <div class="terms-check">
+                    <label class="remember-me">
+                        <input type="checkbox" required> 
+                        <span>I agree to the <a href="#">Terms of Service</a></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-auth">Create Free Account</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="/login/">Login here</a></p>
+            </div>
+        </div>
+        
+        <a href="/" class="back-home"><i class="fas fa-arrow-left"></i> Back to Homepage</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Neural Therapy Hub | MindCare AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .therapy-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 30px; margin-top: 30px; }
+        .zen-sphere { height: 300px; width: 100%; position: relative; overflow: hidden; border-radius: 24px; background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%); }
+        .breathe-circle { 
+            width: 100px; height: 100px; background: var(--accent); border-radius: 50%; 
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            box-shadow: 0 0 50px var(--accent); animation: breathe 8s infinite ease-in-out;
+        }
+        @keyframes breathe { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; } 50% { transform: translate(-50%, -50%) scale(2.5); opacity: 0.8; } }
+        
+        .protocol-card { transition: 0.3s; cursor: pointer; border: 1px solid rgba(255,255,255,0.05); }
+        .protocol-card:hover { border-color: var(--accent); background: rgba(6, 182, 212, 0.05); }
+    </style>
+</head>
+<body class="dashboard-body">
+
+    {% include 'sidebar.html' %}
+
+    <main class="main-dashboard">
+        <header class="dashboard-header">
+            <div class="bi-title">
+                <h1>Neural <span style="color: var(--accent);">Harmony</span></h1>
+                <p>Cognitive Behavioral Protocols & Bio-Synchronization.</p>
+            </div>
+            <div class="engine-online"><span class="pulse-dot"></span> ZEN_MODE_ACTIVE</div>
+        </header>
+
+        <div class="dashboard-content">
+            
+            <div class="therapy-grid">
+                <!-- Left: Bio-Sync & Tools -->
+                <div class="left-tools">
+                    <div class="glass-card">
+                        <h3><i class="fas fa-wind"></i> Guided Breathing</h3>
+                        <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 20px;">Synchronize your pulse with the neural sphere below.</p>
+                        <div class="zen-sphere">
+                            <div class="breathe-circle"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 25px;">
+                        <h4 class="label-tech">ACTIVE_PROTOCOLS</h4>
+                        <div class="glass-card protocol-card" style="margin-top: 10px;" onclick="sendToSentinel('Start CBT Thought reframing exercise')">
+                            <div style="display:flex; gap: 15px; align-items: center;">
+                                <i class="fas fa-brain" style="color: var(--accent);"></i>
+                                <div><strong>Thought Reframing</strong><p style="font-size: 0.7rem; color: #94a3b8;">Challenge negative cognitive distortions.</p></div>
+                            </div>
+                        </div>
+                        <div class="glass-card protocol-card" style="margin-top: 10px;" onclick="sendToSentinel('Guide me through a morning gratitude session')">
+                            <div style="display:flex; gap: 15px; align-items: center;">
+                                <i class="fas fa-sun" style="color: #fbbf24;"></i>
+                                <div><strong>Gratitude Mapping</strong><p style="font-size: 0.7rem; color: #94a3b8;">Focus the mind on positive anchors.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: AI Therapist Interaction -->
+                <div class="glass-card" style="display: flex; flex-direction: column; height: 650px;">
+                    <div class="card-header-main" style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px;">
+                        <h3><i class="fas fa-comment-medical"></i> Clinical Dialogue</h3>
+                        <p>Speak freely with MindCare Sentinel in Therapy Mode.</p>
+                    </div>
+                    
+                    <div id="therapyChat" style="flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px;">
+                        <div class="ai-bubble" style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.2); align-self: flex-start; padding: 15px; border-radius: 18px; font-size: 0.9rem;">
+                            Hello {{ user.first_name }}. This is a safe space. How are you feeling right now? Remember, you can speak to me in French or Derja.
+                        </div>
+                    </div>
+
+                    <div class="therapy-input" style="padding: 20px; background: rgba(0,0,0,0.2); border-radius: 0 0 24px 24px;">
+                        <div class="input-row">
+                            <input type="text" id="therapyInput" class="modern-input" style="width: 100%;" placeholder="Type your feelings...">
+                            <button class="btn-circle" id="therapySend"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{% static 'js/script.js' %}"></script>
+    <script>
+        // Specific UI Logic for Therapy Chat
+        const therapyInput = document.getElementById('therapyInput');
+        const therapyChat = document.getElementById('therapyChat');
+
+        async function talkToTherapist() {
+            const msg = therapyInput.value;
+            if(!msg) return;
+
+            therapyChat.innerHTML += `<div class="user-bubble" style="align-self: flex-end; background: var(--primary); padding: 12px 18px; border-radius: 18px; font-size: 0.9rem;">${msg}</div>`;
+            therapyInput.value = "";
+            therapyChat.scrollTop = therapyChat.scrollHeight;
+
+            // Logic shared with your script.js sendToSentinel
+            const formData = new URLSearchParams();
+            formData.append('message', msg);
+            formData.append('mode', 'therapy'); // Send context to Gemini
+
+            const response = await fetch('/ai-sentinel-chat/', {
+                method: 'POST',
+                body: formData,
+                headers: { 'X-CSRFToken': getCookie('csrftoken') }
+            });
+            const data = await response.json();
+            
+            therapyChat.innerHTML += `<div class="ai-bubble" style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.2); align-self: flex-start; padding: 15px; border-radius: 18px; font-size: 0.9rem;">${data.reply}</div>`;
+            therapyChat.scrollTop = therapyChat.scrollHeight;
+            sentinelSpeak(data.reply);
+        }
+
+        document.getElementById('therapySend').onclick = talkToTherapist;
+        therapyInput.onkeypress = (e) => { if(e.key === 'Enter') talkToTherapist(); };
+    </script>
+</body>
+</html>
